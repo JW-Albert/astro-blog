@@ -129,6 +129,16 @@ export const projects: Project[] = [
 
 	// ---- Full-Stack Web Apps ----
 	{
+		name: "Prisvalis — Company of One",
+		repo: "https://www.prisvalis.com",
+		descEn:
+			"The operations platform of Prisvalis LTD. (算力有限公司), the one-person company I founded in September 2026. It covers quotes, orders, inventory, e-invoicing, and VAT filing, and is publicly available as a test site.",
+		descZh:
+			"算力有限公司（Prisvalis LTD.）自行開發的一人公司營運平台。我於 2026 年 9 月設立該公司，平台涵蓋報價、訂單、進銷存、電子發票與營業稅申報，目前以測試站公開試用。",
+		tags: ["Quoting", "Inventory", "E-invoice", "Audit log"],
+		category: "web",
+	},
+	{
 		name: "FCU EMS — Emergency Reporting System",
 		repo: "https://github.com/JW-Albert/ems.fcuems.tw",
 		descEn:

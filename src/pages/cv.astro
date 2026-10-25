@@ -12,6 +12,19 @@ const L = (p: string) => localizedHref(Astro.currentLocale, p);
 // Résumé projects (mirrors the PDF), grouped by context.
 const projectGroups = [
 	{
+		en: 'Prisvalis LTD.',
+		zh: '算力有限公司',
+		items: [
+			{
+				name: 'Company of One',
+				repo: 'https://www.prisvalis.com',
+				tags: ['Quoting', 'Inventory', 'E-invoice', 'Audit log'],
+				en: 'The operations platform of Prisvalis LTD. (算力有限公司), the one-person company I founded in September 2026. It covers quotes, orders, inventory, e-invoicing, and VAT filing, and is publicly available as a test site.',
+				zh: '算力有限公司（Prisvalis LTD.）自行開發的一人公司營運平台。我於 2026 年 9 月設立該公司，平台涵蓋報價、訂單、進銷存、電子發票與營業稅申報，目前以測試站公開試用。',
+			},
+		],
+	},
+	{
 		en: 'Work',
 		zh: '工作經歷',
 		items: [
@@ -361,18 +374,40 @@ const skillGroups = [
 					Proficient in <strong>Python and C/C++</strong>, I focus on building
 					stable, scalable backend solutions, with a strong passion for low-level
 					programming, sensor data acquisition, and hardware–software integration.
+					In September 2026 I founded <strong>Prisvalis LTD. (算力有限公司)</strong>,
+					a one-person company for custom system development and deployment.
 				</p>
 				<p class="summary" data-zh>
 					就讀 <strong>逢甲大學資訊工程學系</strong>，曾於 <strong>機智雲股份有限公司</strong>
 					擔任後端工程師實習，具備雲端基礎設施（AWS）、IoT 系統與工業硬體整合的實務開發經驗。
 					熟悉 <strong>Python 與 C/C++</strong>，專注於建構穩定、可擴展的後端解決方案，
 					對底層程式設計、感測器資料擷取及軟硬體整合有高度熱忱。
+					2026 年 9 月設立 <strong>算力有限公司（Prisvalis LTD.）</strong>，以一人公司承接客製系統開發與部署。
 				</p>
 			</section>
 
 			<!-- ===== Experience ===== -->
 			<section class="cv-section reveal">
 				<h2>💼 <span data-en>Experience</span><span data-zh>工作經歷</span></h2>
+				<article class="job card">
+					<div class="job-head">
+						<h3 class="job-role">
+							<span data-en>Founder · <a href="https://www.prisvalis.com" target="_blank" rel="noopener">Prisvalis LTD. (算力有限公司)</a></span>
+							<span data-zh>創辦人 · <a href="https://www.prisvalis.com" target="_blank" rel="noopener">算力有限公司（Prisvalis LTD.）</a></span>
+						</h3>
+						<span class="job-date">2026/09 –</span>
+					</div>
+					<ul>
+						<li>
+							<span data-en>Founded a one-person company that designs and deploys custom systems and backends — the same person scopes the work and writes the code.</span>
+							<span data-zh>設立一人公司，承接客製系統與後端開發並負責部署上線；洽談需求與撰寫程式為同一人。</span>
+						</li>
+						<li>
+							<span data-en>Built <strong>Company of One</strong>, an operations platform covering quotes, orders, inventory, e-invoicing, and VAT filing.</span>
+							<span data-zh>開發 <strong>Company of One</strong> 營運平台，涵蓋報價、訂單、進銷存、電子發票與營業稅申報。</span>
+						</li>
+					</ul>
+				</article>
 				<article class="job card">
 					<div class="job-head">
 						<h3 class="job-role">
