@@ -34,9 +34,15 @@ const description =
 				margin-bottom: 0.3em;
 			}
 			.page-head p {
-				max-width: 620px;
+				max-width: 100%;
 				margin: 0 auto 1.2em;
 				color: rgb(var(--gray-dark));
+			}
+			.lede-line {
+				display: block;
+			}
+			.lede-line.oneline {
+				white-space: nowrap;
 			}
 			.category {
 				margin-bottom: 3em;
@@ -55,6 +61,11 @@ const description =
 				grid-template-columns: repeat(2, 1fr);
 				gap: 1.5em;
 			}
+			@media (max-width: 960px) {
+				.lede-line.oneline {
+					white-space: normal;
+				}
+			}
 			@media (max-width: 760px) {
 				.grid {
 					grid-template-columns: 1fr;
@@ -72,13 +83,15 @@ const description =
 					<span data-zh>作品集</span>
 				</h1>
 				<p>
-					<span data-en
-						>A selection of my open-source work — spanning industrial data
-						acquisition, cloud &amp; edge computing, full-stack web apps, and the
-						tools I build to make my own workflow faster.</span
+					<span data-en class="lede-line">A selection of my open-source projects.</span>
+					<span data-en class="lede-line"
+						>Spanning industrial data acquisition, cloud &amp; edge computing,
+						full-stack web apps, and the tools I build to make my own workflow
+						faster.</span
 					>
-					<span data-zh
-						>精選的開源專案 ── 橫跨工業資料採集、雲端與邊緣運算、全端網頁應用，以及我為了加速自身工作流程而打造的工具。</span
+					<span data-zh class="lede-line">精選的開源專案</span>
+					<span data-zh class="lede-line oneline"
+						>橫跨工業資料採集、雲端與邊緣運算、全端網頁應用，以及我為了加速自身工作流程而打造的工具。</span
 					>
 				</p>
 				<a class="btn btn-secondary" href={GITHUB_URL} target="_blank" rel="noopener">

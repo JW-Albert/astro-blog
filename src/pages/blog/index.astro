@@ -14,7 +14,7 @@ const posts = (await getCollection('blog')).sort(
 const tags = await getAllTags();
 const title = `Blog — ${SITE_TITLE}`;
 const description =
-	"Technical notes by Albert Wang — Linux & Debian server setup, networking, data acquisition, and cloud/edge engineering.";
+	"Technical notes by Albert Wang — Linux & Debian server setup, networking, data acquisition, and cloud and edge engineering.";
 ---
 
 <!doctype html>
@@ -34,9 +34,12 @@ const description =
 				margin-bottom: 0.3em;
 			}
 			.page-head p {
-				max-width: 560px;
+				max-width: 100%;
 				margin: 0 auto;
 				color: rgb(var(--gray));
+			}
+			.page-head .oneline {
+				white-space: nowrap;
 			}
 			.tag-bar {
 				display: flex;
@@ -70,6 +73,11 @@ const description =
 				margin: 0;
 				padding: 0;
 			}
+			@media (max-width: 820px) {
+				.page-head .oneline {
+					white-space: normal;
+				}
+			}
 			@media (max-width: 720px) {
 				.posts {
 					gap: 1.3em;
@@ -86,10 +94,10 @@ const description =
 				<p>
 					<span data-en
 						>Technical notes on Linux servers, networking, data acquisition, and
-						cloud/edge engineering.</span
+						cloud and edge engineering.</span
 					>
-					<span data-zh
-						>關於 Linux 伺服器、網路、資料採集與雲端／邊緣工程的技術筆記。</span
+					<span data-zh class="oneline"
+						>關於 Linux 伺服器、網路、資料採集與雲端和邊緣工程的技術筆記。</span
 					>
 				</p>
 			</div>

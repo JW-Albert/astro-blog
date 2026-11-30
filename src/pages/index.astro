@@ -46,13 +46,16 @@ const featuredProjects = (await getProjectsWithStars()).filter((p) => p.featured
 				margin: 0 0 1.5em;
 			}
 			.intro {
-				max-width: 640px;
+				max-width: 100%;
 				margin: 0 auto 2em;
 				font-size: 1.05rem;
 				line-height: 1.8;
 			}
 			.intro p {
 				margin-bottom: 0.8em;
+			}
+			.intro .oneline {
+				white-space: nowrap;
 			}
 			.cta {
 				display: flex;
@@ -142,6 +145,11 @@ const featuredProjects = (await getProjectsWithStars()).filter((p) => p.featured
 				font-style: italic;
 				margin-top: 2em;
 			}
+			@media (max-width: 960px) {
+				.intro .oneline {
+					white-space: normal;
+				}
+			}
 			@media (max-width: 760px) {
 				.grid {
 					grid-template-columns: 1fr;
@@ -179,9 +187,8 @@ const featuredProjects = (await getProjectsWithStars()).filter((p) => p.featured
 						</p>
 					</div>
 					<div data-zh>
-						<p>
-							我是 <strong>逢甲大學資訊工程學系</strong> 的學生，熱愛從零開始打造系統 ──
-							嵌入式裝置、雲端與邊緣運算，以及 AI 應用整合。
+						<p class="oneline">
+							我是 <strong>逢甲大學資訊工程學系</strong> 的學生，熱愛從零開始打造系統包含嵌入式裝置、雲端與邊緣運算，以及 AI 應用整合。
 						</p>
 						<p>這裡記錄我的技術專案、伺服器架設筆記，以及一切值得分享的東西。</p>
 					</div>
