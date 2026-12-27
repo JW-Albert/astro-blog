@@ -324,6 +324,12 @@ const skillGroups = [
 			.meta-grid li {
 				margin-bottom: 0.3em;
 			}
+			/* Résumé download */
+			.downloads {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.8em;
+			}
 			.note {
 				text-align: center;
 				font-size: 0.85rem;
@@ -556,8 +562,22 @@ const skillGroups = [
 							<li>TQC+ Python</li>
 							<li>TQC+ Java</li>
 							<li><span data-en>TQC Linux System Administration</span><span data-zh>TQC Linux 系統管理</span></li>
+							<li><span data-en>Emergency Medical Technician (EMT-1)</span><span data-zh>初級緊急救護技術員（EMT-1）</span></li>
 						</ul>
 					</div>
+				</div>
+			</section>
+
+			<!-- ===== Résumé download ===== -->
+			<section class="cv-section reveal">
+				<h2>📄 <span data-en>Download Résumé</span><span data-zh>下載履歷</span></h2>
+				<div class="downloads">
+					<a class="btn btn-secondary" href="/resume/albert-wang-resume-zh.pdf" download="王建葦_中文.pdf">
+						<span data-en>Chinese (PDF)</span><span data-zh>中文版（PDF）</span>
+					</a>
+					<a class="btn btn-secondary" href="/resume/albert-wang-resume-en.pdf" download="王建葦_英文.pdf">
+						<span data-en>English (PDF)</span><span data-zh>英文版（PDF）</span>
+					</a>
 				</div>
 			</section>
 
