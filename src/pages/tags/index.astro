@@ -1,7 +1,6 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Page from '../../layouts/Page.astro';
+import T from '../../components/T.astro';
 import { SITE_TITLE } from '../../consts';
 import { getAllTags } from '../../utils/tags';
 import { localizedHref } from '../../utils/i18n';
@@ -11,69 +10,37 @@ const title = `Tags — ${SITE_TITLE}`;
 const description = 'Browse Albert Wang\'s technical posts by topic.';
 ---
 
-<!doctype html>
-<html lang={Astro.currentLocale === 'zh' ? 'zh-TW' : 'en'}>
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: var(--maxw);
-				max-width: calc(100% - 2em);
-			}
-			.page-head {
-				text-align: center;
-				margin-bottom: 2.5em;
-			}
-			.cloud {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.7em;
-				justify-content: center;
-			}
-			.cloud a {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.4em;
-				padding: 0.55em 1.1em;
-				border-radius: 999px;
-				background: var(--accent-soft);
-				color: var(--accent-dark);
-				font-weight: 700;
-				text-decoration: none;
-				transition: background 0.15s, color 0.15s, transform 0.15s;
-			}
-			.cloud a:hover {
-				background: var(--accent);
-				color: #fff;
-				transform: translateY(-2px);
-			}
-			.cloud .count {
-				font-size: 0.78em;
-				opacity: 0.8;
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<div class="page-head">
-				<p class="eyebrow">Topics</p>
-				<h1><span data-en>Tags</span><span data-zh>標籤</span></h1>
-				<p>
-					<span data-en>Browse posts by topic.</span>
-					<span data-zh>依主題瀏覽文章。</span>
-				</p>
-			</div>
-			<div class="cloud">
-				{
-					tags.map((t) => (
-						<a href={localizedHref(Astro.currentLocale, `/tags/${t.slug}/`)}>
-							#{t.tag} <span class="count">{t.count}</span>
-						</a>
-					))
-				}
-			</div>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page title={title} description={description}>
+	<h1><T en="Tags" zh="標籤" /></h1>
+	<p class="lead intro"><T en="Browse posts by topic." zh="依主題瀏覽文章。" /></p>
+	<ul>
+		{
+			tags.map((t) => (
+				<li>
+					<a href={localizedHref(Astro.currentLocale, `/tags/${t.slug}/`)}>{t.tag}</a>
+					<span class="muted"><T en={`${t.count} ${t.count === 1 ? 'post' : 'posts'}`} zh={`${t.count} 篇`} /></span>
+				</li>
+			))
+		}
+	</ul>
+</Page>
+
+<style>
+	.intro {
+		margin: 14px 0 48px;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+		gap: 0 48px;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-top: 1px solid var(--line);
+	}
+</style>

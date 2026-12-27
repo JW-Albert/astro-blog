@@ -19,6 +19,11 @@ export default defineConfig({
 			zh: "en",
 		},
 	},
+	markdown: {
+		shikiConfig: {
+			themes: { light: "github-light", dark: "github-dark" },
+		},
+	},
 	integrations: [mdx(), sitemap()],
 	adapter: cloudflare({
 		platformProxy: {

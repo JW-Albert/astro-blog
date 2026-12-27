@@ -3,10 +3,14 @@ title: "Building a Real-Time Vibration DAQ Dashboard in Python"
 titleZh: "用 Python 打造即時振動資料採集儀表板"
 description: "How I built a browser-based vibration data-acquisition system with a five-thread, queue-driven Python architecture — reading Modbus RTU at high rates while keeping the UI smooth."
 descriptionZh: "如何以五執行緒、佇列驅動的 Python 架構打造瀏覽器端振動資料採集系統 ── 在高速讀取 Modbus RTU 的同時，維持介面流暢。"
+summary: "A five-thread, queue-driven design that reads Modbus RTU fast while keeping the UI smooth."
+summaryZh: "以五執行緒、佇列驅動的架構高速讀取 Modbus RTU，同時維持介面流暢。"
 pubDate: "Jun 20 2026"
 heroImage: "/blog-daq-dashboard.svg"
 tags: ["Python", "DAQ", "Flask", "Architecture"]
 ---
+
+import WaveFigure from '../../components/WaveFigure.astro';
 
 <div data-en>
 
@@ -22,6 +26,8 @@ A vibration sensor can produce **thousands of samples per second** per channel. 
 2. Chart.js spends all its time drawing points no human eye can resolve.
 
 So the architecture has to do two jobs at once: **capture every sample faithfully for storage**, while **throwing most of them away for display**. The trick is to separate those two paths cleanly.
+
+<WaveFigure />
 
 ## System overview
 
@@ -129,6 +135,8 @@ The same skeleton — fast producer, decoupling queues, a thin display path, dur
 2. Chart.js 把時間全花在畫人眼根本分辨不出來的點上。
 
 所以這套架構必須同時做兩件事：**為了儲存，忠實保留每一筆樣本**；同時 **為了顯示，丟掉其中絕大多數**。關鍵在於把這兩條路徑乾淨地切開。
+
+<WaveFigure />
 
 ## 系統概觀
 

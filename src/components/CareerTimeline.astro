@@ -1,0 +1,154 @@
+---
+// Overlapping career bars. Positions are in months since September 2023;
+// "now" is the build date, so the marker moves with each deploy.
+import T from './T.astro';
+
+interface Entry {
+	id: string;
+	en: string;
+	zh: string;
+	dateEn: string;
+	dateZh: string;
+	start: number;
+	/** Exclusive end month. Omit when ongoing. */
+	end?: number;
+}
+
+const START_YEAR = 2023;
+const monthsSince = (year: number, month: number) => (year - START_YEAR) * 12 + (month - 9);
+
+const entries: Entry[] = [
+	{ id: 'fcu', en: 'Feng Chia University', zh: '逢甲大學資訊工程學系', dateEn: 'Sep 2023 – Jun 2027', dateZh: '2023/9 – 2027/6', start: 0, end: monthsSince(2027, 7) },
+	{ id: 'imcloud', en: 'imCloud', zh: '機智雲', dateEn: 'Oct 2024 – Dec 2025', dateZh: '2024/10 – 2025/12', start: monthsSince(2024, 10), end: monthsSince(2026, 1) },
+	{ id: 'lab', en: 'IMS Lab', zh: '智慧系統實驗室', dateEn: 'Since Oct 2024', dateZh: '2024/10 起', start: monthsSince(2024, 10) },
+	{ id: 'ardentec', en: 'Ardentec', zh: '欣銓科技', dateEn: 'Since Sep 2026', dateZh: '2026/9 起', start: monthsSince(2026, 9) },
+	{ id: 'prisvalis', en: 'Prisvalis', zh: '算力有限公司', dateEn: 'Since Sep 2026', dateZh: '2026/9 起', start: monthsSince(2026, 9) },
+];
+
+const today = new Date();
+const now = monthsSince(today.getFullYear(), today.getMonth() + 1) + (today.getDate() - 1) / 31;
+const total = Math.max(monthsSince(2027, 7), now + 2);
+const pct = (m: number) => `${((m / total) * 100).toFixed(2)}%`;
+
+const bars = entries.map((e) => {
+	const end = e.end ?? now;
+	const filled = Math.min(end, now);
+	return {
+		...e,
+		past: end <= now && e.end !== undefined,
+		left: pct(e.start),
+		width: pct(filled - e.start),
+		planned: end > now ? { left: pct(now), width: pct(end - now) } : null,
+		// Short, late bars have no room to their right, so their label ends with the bar.
+		label: filled > total * 0.7 && e.start > 0
+			? { class: 'label end', style: `right:${pct(total - filled)}` }
+			: { class: 'label', style: `left:${pct(e.start)}` },
+	};
+});
+const years: { year: number; at: string }[] = [];
+for (let year = START_YEAR + 1; monthsSince(year, 1) < total; year++) {
+	years.push({ year, at: pct(monthsSince(year, 1)) });
+}
+---
+
+<div class="timeline">
+	{years.map(({ at }) => <span class="grid" style={`left:${at}`} />)}
+	<span class="now" style={`left:${pct(now)}`}></span>
+	<span class="now-label" style={`right:${pct(total - now)}`}><T en="Now" zh="現在" /></span>
+	<div class="bars">
+		{
+			bars.map((b) => (
+				<a href={`#${b.id}`}>
+					<span class={b.label.class} style={b.label.style}>
+						<strong><T en={b.en} zh={b.zh} /></strong>{' '}
+						<span class="date"><T en={b.dateEn} zh={b.dateZh} /></span>
+					</span>
+					<span class:list={['bar', { past: b.past }]} style={`left:${b.left};width:${b.width}`} />
+					{b.planned && <span class="bar planned" style={`left:${b.planned.left};width:${b.planned.width}`} />}
+				</a>
+			))
+		}
+	</div>
+</div>
+<div class="years" aria-hidden="true">
+	{years.map(({ year, at }) => <span style={`left:${at}`}>{year}</span>)}
+</div>
+
+<style>
+	.timeline {
+		position: relative;
+		padding-top: 34px;
+	}
+	.grid,
+	.now {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--line);
+	}
+	.now {
+		width: 2px;
+		background: var(--ink);
+	}
+	.now-label {
+		position: absolute;
+		top: 0;
+		padding-right: 8px;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 20px;
+	}
+	.bars {
+		position: relative;
+	}
+	a {
+		position: relative;
+		display: block;
+		height: 62px;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	a:hover strong {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 4px;
+	}
+	.label {
+		position: absolute;
+		top: 2px;
+		padding-right: 6px;
+		background: var(--bg);
+		font-size: 15px;
+		line-height: 24px;
+		white-space: nowrap;
+	}
+	.label.end {
+		padding-right: 8px;
+	}
+	.date {
+		color: var(--muted);
+	}
+	.bar {
+		position: absolute;
+		top: 30px;
+		height: 16px;
+		background: var(--accent);
+	}
+	.bar.past {
+		background: var(--accent-mid);
+	}
+	.bar.planned {
+		background: var(--accent-pale);
+	}
+	.years {
+		position: relative;
+		height: 28px;
+		color: var(--muted);
+		font-size: 14px;
+		line-height: 28px;
+	}
+	.years span {
+		position: absolute;
+	}
+</style>

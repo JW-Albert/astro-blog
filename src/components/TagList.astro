@@ -1,37 +1,11 @@
 ---
+import T from './T.astro';
 import { tagSlug } from '../utils/tags';
 import { localizedHref } from '../utils/i18n';
 interface Props {
 	tags: string[];
-	class?: string;
 }
-const { tags, class: className } = Astro.props;
+const { tags } = Astro.props;
 const cl = Astro.currentLocale;
 ---
-{
-	tags && tags.length > 0 && (
-		<div class:list={['tag-list', className]}>
-			{tags.map((t) => (
-				<a class="tag" href={localizedHref(cl, `/tags/${tagSlug(t)}/`)}>
-					#{t}
-				</a>
-			))}
-		</div>
-	)
-}
-<style>
-	.tag-list {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45em;
-	}
-	.tag-list :global(.tag) {
-		text-decoration: none;
-		transition: background 0.15s, color 0.15s, transform 0.15s;
-	}
-	.tag-list :global(.tag:hover) {
-		background: var(--accent);
-		color: #fff;
-		transform: translateY(-1px);
-	}
-</style>
+{tags.map((t, i) => <>{i > 0 && <T en=", " zh="、" />}<a href={localizedHref(cl, `/tags/${tagSlug(t)}/`)}>{t}</a></>)}

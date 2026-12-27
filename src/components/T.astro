@@ -1,0 +1,9 @@
+---
+/** Bilingual inline text. Renders once when both languages read the same. */
+interface Props {
+	en: string;
+	zh: string;
+}
+const { en, zh } = Astro.props;
+---
+{en === zh ? en : <><span data-en>{en}</span><span data-zh>{zh}</span></>}

@@ -1,17 +1,28 @@
 ---
+import T from './T.astro';
+
 interface Props {
 	date: Date;
+	/** long: June 20, 2026 — short: Jun 20, 2026 — day: Jun 20 */
+	format?: 'long' | 'short' | 'day';
 }
 
-const { date } = Astro.props;
+const { date, format = 'long' } = Astro.props;
+const y = date.getFullYear();
+const m = date.getMonth() + 1;
+const d = date.getDate();
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const en = date.toLocaleDateString('en-US', {
+	month: format === 'long' ? 'long' : 'short',
+	day: 'numeric',
+	year: format === 'day' ? undefined : 'numeric',
+});
+const zh = {
+	long: `${y} 年 ${m} 月 ${d} 日`,
+	short: `${y}/${m}/${d}`,
+	day: `${m} 月 ${d} 日`,
+}[format];
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time datetime={`${y}-${pad(m)}-${pad(d)}`}><T en={en} zh={zh} /></time>

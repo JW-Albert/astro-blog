@@ -1,127 +1,50 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import {
-	getProjectsWithStars,
-	categoryMeta,
-	categoryOrder,
-	GITHUB_URL,
-} from '../data/projects';
+import Page from '../layouts/Page.astro';
+import T from '../components/T.astro';
+import ProjectItem from '../components/ProjectItem.astro';
+import { SITE_TITLE } from '../consts';
+import { projectGroups } from '../data/projects';
 
-const projects = await getProjectsWithStars();
-
-const title = 'Projects — Albert W.';
+const title = `Projects — ${SITE_TITLE}`;
 const description =
-	"A selection of Albert Wang's open-source work — data acquisition & PHM, cloud/IoT/edge, full-stack web apps, and developer tooling.";
+	'Projects by Albert Wang: data acquisition and PHM, cloud and IoT, full-stack web apps, and DevOps tooling.';
 ---
 
-<!doctype html>
-<html lang={Astro.currentLocale === 'zh' ? 'zh-TW' : 'en'}>
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: var(--maxw-wide);
-				max-width: calc(100% - 2em);
-			}
-			.page-head {
-				text-align: center;
-				margin-bottom: 2.5em;
-			}
-			.page-head h1 {
-				margin-bottom: 0.3em;
-			}
-			.page-head p {
-				max-width: 100%;
-				margin: 0 auto 1.2em;
-				color: rgb(var(--gray-dark));
-			}
-			.lede-line {
-				display: block;
-			}
-			.lede-line.oneline {
-				white-space: nowrap;
-			}
-			.category {
-				margin-bottom: 3em;
-			}
-			.category-title {
-				display: flex;
-				align-items: center;
-				gap: 0.5em;
-				font-size: 1.5rem;
-				margin: 0 0 1.2em;
-				padding-bottom: 0.4em;
-				border-bottom: 2px solid var(--accent-soft);
-			}
-			.grid {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				gap: 1.5em;
-			}
-			@media (max-width: 960px) {
-				.lede-line.oneline {
-					white-space: normal;
-				}
-			}
-			@media (max-width: 760px) {
-				.grid {
-					grid-template-columns: 1fr;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<div class="page-head">
-				<p class="eyebrow">Portfolio</p>
-				<h1>
-					<span data-en>Projects</span>
-					<span data-zh>作品集</span>
-				</h1>
-				<p>
-					<span data-en class="lede-line">A selection of my open-source projects.</span>
-					<span data-en class="lede-line"
-						>Spanning industrial data acquisition, cloud &amp; edge computing,
-						full-stack web apps, and the tools I build to make my own workflow
-						faster.</span
-					>
-					<span data-zh class="lede-line">精選的開源專案</span>
-					<span data-zh class="lede-line oneline"
-						>橫跨工業資料採集、雲端與邊緣運算、全端網頁應用，以及我為了加速自身工作流程而打造的工具。</span
-					>
-				</p>
-				<a class="btn btn-secondary" href={GITHUB_URL} target="_blank" rel="noopener">
-					<span data-en>See all repositories on GitHub →</span>
-					<span data-zh>在 GitHub 查看全部 →</span>
-				</a>
-			</div>
+<Page title={title} description={description}>
+	<h1><T en="Projects" zh="作品" /></h1>
+	<p class="lead intro">
+		<T
+			en="From sensor drivers and edge components to complete web services. Most of the source code is on GitHub."
+			zh="從感測器驅動、邊緣元件到完整的網頁服務，多數可在 GitHub 上看到原始碼。"
+		/>
+	</p>
+	{
+		projectGroups.map((group) => (
+			<section>
+				<h2><T {...group.title} /></h2>
+				<div class="grid">
+					{group.projects.map((p) => <ProjectItem {...p} />)}
+				</div>
+			</section>
+		))
+	}
+</Page>
 
-			{
-				categoryOrder.map((cat) => {
-					const items = projects.filter((p) => p.category === cat);
-					if (items.length === 0) return null;
-					const meta = categoryMeta[cat];
-					return (
-						<section class="category">
-							<h2 class="category-title">
-								<span>{meta.emoji}</span>
-								<span data-en>{meta.en}</span>
-								<span data-zh>{meta.zh}</span>
-							</h2>
-							<div class="grid">
-								{items.map((p) => (
-									<ProjectCard project={p} />
-								))}
-							</div>
-						</section>
-					);
-				})
-			}
-		</main>
-		<Footer />
-	</body>
-</html>
+<style>
+	.intro {
+		margin: 14px 0 48px;
+	}
+	section {
+		margin-bottom: 64px;
+		padding-top: 22px;
+		border-top: 3px solid var(--accent);
+	}
+	h2 {
+		margin-bottom: 28px;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+		gap: 36px 48px;
+	}
+</style>

@@ -1,0 +1,32 @@
+---
+import T from './T.astro';
+import type { Project } from '../data/projects';
+type Props = Pick<Project, 'name' | 'desc' | 'tech' | 'href'>;
+const { name, desc, tech, href } = Astro.props;
+---
+
+<article>
+	<h3><a href={href}><T {...name} /></a></h3>
+	<p class="desc"><T {...desc} /></p>
+	<p class="tech"><T en={tech.join(', ')} zh={tech.join('、')} /></p>
+</article>
+
+<style>
+	article {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	h3 a {
+		color: var(--ink);
+		text-decoration-color: var(--accent-mid);
+		text-underline-offset: 5px;
+	}
+	.desc {
+		font-size: 16px;
+	}
+	.tech {
+		color: var(--muted);
+		font-size: 15px;
+	}
+</style>

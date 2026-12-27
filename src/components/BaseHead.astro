@@ -40,17 +40,13 @@ const ogImage = new URL(image, Astro.site);
 			d.dataset.theme = t;
 		}
 		applyTheme();
-		if ('IntersectionObserver' in window) d.classList.add('reveal-ready');
 
 		if (!window.__siteInit) {
 			window.__siteInit = true;
 
-			// Re-apply client-set <html> state after a view transition (the
-			// incoming server HTML has neither data-theme nor .reveal-ready).
-			document.addEventListener('astro:after-swap', function () {
-				applyTheme();
-				if ('IntersectionObserver' in window) d.classList.add('reveal-ready');
-			});
+			// Re-apply the theme after a view transition (the incoming server
+			// HTML has no data-theme).
+			document.addEventListener('astro:after-swap', applyTheme);
 
 			// Delegated handlers survive view-transition DOM swaps.
 			document.addEventListener('click', function (e) {
@@ -82,29 +78,6 @@ const ogImage = new URL(image, Astro.site);
 	})();
 </script>
 
-<!-- Scroll-reveal: observe elements with .reveal, re-init after navigations -->
-<script>
-	function setupReveal() {
-		if (!('IntersectionObserver' in window)) return;
-		const els = document.querySelectorAll('.reveal:not(.is-visible)');
-		if (!els.length) return;
-		const io = new IntersectionObserver(
-			(entries, obs) => {
-				entries.forEach((en) => {
-					if (en.isIntersecting) {
-						en.target.classList.add('is-visible');
-						obs.unobserve(en.target);
-					}
-				});
-			},
-			{ rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
-		);
-		els.forEach((el) => io.observe(el));
-	}
-	setupReveal();
-	document.addEventListener('astro:page-load', setupReveal);
-</script>
-
 <!-- SPA-like page transitions -->
 <ClientRouter />
 
@@ -113,12 +86,16 @@ const ogImage = new URL(image, Astro.site);
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/png" href="/JW-Albert_ICON.png" />
 <link rel="apple-touch-icon" href="/JW-Albert_ICON.png" />
-<meta name="theme-color" content="#ed5a1a" />
+<meta name="theme-color" content="#17594a" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+<!-- Fonts: Latin first, Noto Sans TC for Chinese (loaded in slices as needed) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+/>
 
 <!-- Canonical URL + language alternates -->
 <link rel="canonical" href={canonicalURL} />

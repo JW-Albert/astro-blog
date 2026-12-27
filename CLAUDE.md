@@ -25,11 +25,13 @@ src/
 ├── components/
 │   ├── BaseHead.astro      # <head> meta tags + lang init script
 │   ├── Header.astro        # Nav with LangToggle
+│   ├── T.astro             # Bilingual text: <T en="Hello" zh="你好" />
 │   ├── LangToggle.astro    # EN/ZH toggle button (localStorage)
 │   └── ...
 ├── content/
 │   └── blog/               # All blog posts (.mdx only)
 ├── layouts/
+│   ├── Page.astro          # Shared page shell (head, header, main, footer)
 │   └── BlogPost.astro      # Article layout, handles titleZh prop
 ├── pages/
 │   ├── index.astro
@@ -51,7 +53,7 @@ html[lang="en"]    [data-zh] { display: none; }
 
 ### Adding bilingual content
 
-**In `.astro` pages** — wrap text in `<span>` or `<div>`:
+**In `.astro` pages** — use `<T en="Hello" zh="你好" />` for plain text. When it contains links or markup, wrap it in `<span>` or `<div>`:
 ```html
 <h1>
   <span data-en>Hello</span>
@@ -82,6 +84,8 @@ title: "English Title"
 titleZh: "中文標題"          # optional — shown in post header and blog list
 description: "English desc"
 descriptionZh: "中文描述"    # optional
+summary: "One line"          # optional — short text for post lists, falls back to description
+summaryZh: "一行摘要"         # optional
 pubDate: "Apr 10 2026"
 updatedDate: "Apr 11 2026"   # optional
 heroImage: "/blog-placeholder-1.jpg"  # optional, placed in public/

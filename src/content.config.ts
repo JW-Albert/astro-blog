@@ -11,6 +11,9 @@ const blog = defineCollection({
 		titleZh: z.string().optional(),
 		description: z.string(),
 		descriptionZh: z.string().optional(),
+		// One-line version for post lists; falls back to the description
+		summary: z.string().optional(),
+		summaryZh: z.string().optional(),
 		// Transform string to Date object
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),

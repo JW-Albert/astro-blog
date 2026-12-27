@@ -1,40 +1,20 @@
 ---
 import { altLocaleHref } from '../utils/i18n';
 const altHref = altLocaleHref(Astro.currentLocale, Astro.url.pathname);
-const targetLang = Astro.currentLocale === 'zh' ? 'en' : 'zh-TW';
+const isZh = Astro.currentLocale === 'zh';
+const targetLang = isZh ? 'en' : 'zh-TW';
 ---
-<a
-	id="lang-toggle"
-	href={altHref}
-	hreflang={targetLang}
-	data-target={targetLang}
-	aria-label="Switch language / 切換語言"
->
-	<span data-en>中文</span><span data-zh>EN</span>
-</a>
+<a id="lang-toggle" href={altHref} hreflang={targetLang} lang={targetLang} data-target={targetLang}>{isZh ? 'English' : '中文'}</a>
 
 <style>
 	a {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		justify-content: center;
-		padding: 0.3em 0.8em;
-		font-size: 0.85em;
-		font-family: inherit;
-		font-weight: 700;
-		color: var(--accent-dark);
-		background: transparent;
-		border: 2px solid var(--accent);
-		border-radius: 999px;
-		cursor: pointer;
-		line-height: 1;
+		min-height: 44px;
+		color: var(--muted);
 		text-decoration: none;
-		transition: background 0.15s, color 0.15s;
-		white-space: nowrap;
 	}
 	a:hover {
-		background: var(--accent);
-		color: #fff;
-		text-decoration: none;
+		color: var(--ink);
 	}
 </style>

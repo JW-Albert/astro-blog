@@ -1,0 +1,71 @@
+---
+// Illustration of 50:1 downsampling: a noisy raw waveform with every 50th
+// sample drawn on top. The noise is seeded so each build is identical.
+import T from './T.astro';
+
+const N = 1000;
+const STEP = 50;
+let seed = 4;
+const rand = () => {
+	seed = (seed * 1664525 + 1013904223) >>> 0;
+	return (seed + 1) / 4294967297;
+};
+const gauss = (sd: number) =>
+	sd * Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand());
+
+const raw = Array.from({ length: N }, (_, i) => {
+	const t = (i / N) * 2 * Math.PI;
+	return 62 * Math.sin(t * 2.3 + 0.4) + 20 * Math.sin(t * 5.1) + gauss(11);
+});
+const points = raw.map((v, i) => [Math.round(20 + i * 0.6), Math.round(130 - v)] as const);
+const toPath = (ps: readonly (readonly [number, number])[]) => 'M' + ps.map((p) => p.join(' ')).join('L');
+const full = toPath(points.filter((_, i) => i % 2 === 0));
+const kept = points.filter((_, i) => i % STEP === 0);
+const label =
+	Astro.currentLocale === 'zh'
+		? '示意圖：原始振動波形，以及每 50 筆取 1 筆後的曲線'
+		: 'Illustration: a raw vibration waveform and the curve left after keeping 1 in every 50 samples';
+---
+
+<figure>
+	<svg role="img" aria-label={label} viewBox="0 0 640 260">
+		<path class="raw" d={full}></path>
+		<path class="kept" d={toPath(kept)}></path>
+		{kept.map(([x, y]) => <circle cx={x} cy={y} r="4" />)}
+	</svg>
+	<figcaption>
+		<T
+			en="Illustration. The thin line is the raw data. The dots are the 1 in 50 samples kept."
+			zh="示意圖。細線是原始取樣，圓點是每 50 筆取 1 筆的資料。"
+		/>
+	</figcaption>
+</figure>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: var(--tint);
+	}
+	path {
+		fill: none;
+	}
+	.raw {
+		stroke: var(--accent-mid);
+		stroke-width: 1;
+	}
+	.kept {
+		stroke: var(--accent);
+		stroke-width: 2;
+	}
+	circle {
+		fill: var(--accent);
+	}
+	figcaption {
+		margin-top: 10px;
+		color: var(--muted);
+		font-size: 14px;
+		line-height: 1.6;
+	}
+</style>

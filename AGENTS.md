@@ -37,6 +37,7 @@ src/
 │   └── blog/               # Blog posts (.mdx)
 ├── content.config.ts       # Zod schema for blog collection
 ├── layouts/
+│   ├── Page.astro          # Shared page shell
 │   └── BlogPost.astro      # Article page layout
 ├── pages/
 │   ├── index.astro
@@ -62,7 +63,7 @@ html[lang="en"]    [data-zh] { display: none; }
 
 ### Bilingual markup patterns
 
-**Astro pages:**
+**Astro pages** (`<T en="English text" zh="中文文字" />` for plain text, spans when it contains markup):
 ```html
 <span data-en>English text</span>
 <span data-zh>中文文字</span>
@@ -90,6 +91,8 @@ title: string           # English — used for SEO/meta
 titleZh?: string        # Chinese display title
 description: string     # English — used for SEO/meta
 descriptionZh?: string  # Chinese description
+summary?: string        # One line for post lists; falls back to description
+summaryZh?: string      # Chinese version of summary
 pubDate: date
 updatedDate?: date
 heroImage?: string      # Path relative to public/

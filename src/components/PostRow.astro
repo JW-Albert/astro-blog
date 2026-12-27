@@ -1,0 +1,81 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+import T from './T.astro';
+import { localizedHref } from '../utils/i18n';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	/** Title and date only, for the home page. */
+	compact?: boolean;
+	dateFormat?: 'short' | 'day';
+}
+const { post, compact = false, dateFormat = 'day' } = Astro.props;
+const { title, titleZh, description, descriptionZh, summary, summaryZh, tags, pubDate } = post.data;
+const href = localizedHref(Astro.currentLocale, `/blog/${post.id}/`);
+---
+
+<article class:list={{ compact }}>
+	<p class="date"><FormattedDate date={pubDate} format={dateFormat} /></p>
+	<div class="body">
+		<h3><a href={href}><T en={title} zh={titleZh ?? title} /></a></h3>
+		{!compact && (
+			<>
+				<p><T en={summary ?? description} zh={summaryZh ?? descriptionZh ?? description} /></p>
+				{tags.length > 0 && <p class="tags"><TagList tags={tags} /></p>}
+			</>
+		)}
+	</div>
+</article>
+
+<style>
+	article {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 32px;
+		padding: 22px 0;
+		border-top: 1px solid var(--line);
+	}
+	.compact {
+		padding: 16px 0;
+	}
+	.date {
+		flex: 0 0 110px;
+		color: var(--muted);
+		font-size: 16px;
+		line-height: 32px;
+	}
+	.body {
+		flex: 1 1 280px;
+		min-width: 0;
+	}
+	h3 {
+		line-height: 32px;
+	}
+	.compact h3 {
+		font-size: 18px;
+	}
+	h3 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	h3 a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+	}
+	.body p {
+		margin-top: 4px;
+	}
+	.body .tags {
+		color: var(--muted);
+		font-size: 15px;
+	}
+	.tags :global(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+	.tags :global(a:hover) {
+		text-decoration: underline;
+	}
+</style>
