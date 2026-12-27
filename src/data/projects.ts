@@ -130,12 +130,12 @@ export const projects: Project[] = [
 	// ---- Full-Stack Web Apps ----
 	{
 		name: "Prisvalis — Company of One",
-		repo: "https://www.prisvalis.com",
+		repo: "https://www.prisvalis.com/CoO",
 		descEn:
-			"The operations platform of Prisvalis LTD. (算力有限公司), the one-person company I founded in September 2026. It covers quotes, orders, inventory, e-invoicing, and VAT filing, and is publicly available as a test site.",
+			"A multi-tenant SaaS I designed and built for one-person companies, covering quotes, orders, inventory, and VAT filing exports. A repository layer and PostgreSQL Row Level Security keep each company's data separate. Audit logs form a SHA-256 hash chain anchored to a separate Cloudflare D1 database, so later tampering can be detected. Backed by 900+ pytest tests.",
 		descZh:
-			"算力有限公司（Prisvalis LTD.）自行開發的一人公司營運平台。我於 2026 年 9 月設立該公司，平台涵蓋報價、訂單、進銷存、電子發票與營業稅申報，目前以測試站公開試用。",
-		tags: ["Quoting", "Inventory", "E-invoice", "Audit log"],
+			"獨立設計與開發的多租戶 SaaS，為一人公司整合報價、訂單、進銷存與 401 申報資料匯出。以 Repository 層搭配 PostgreSQL Row Level Security 雙層隔離各公司資料；稽核紀錄以 SHA-256 雜湊鏈串接，並定期將鏈頭錨定至獨立的 Cloudflare D1，使事後竄改可被偵測。後端撰寫 900 多項 pytest 測試。",
+		tags: ["FastAPI", "PostgreSQL", "Redis", "React", "Cloudflare Workers"],
 		category: "web",
 	},
 	{

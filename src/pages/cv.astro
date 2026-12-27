@@ -16,11 +16,11 @@ const projectGroups = [
 		zh: '算力有限公司',
 		items: [
 			{
-				name: 'Company of One',
-				repo: 'https://www.prisvalis.com',
-				tags: ['Quoting', 'Inventory', 'E-invoice', 'Audit log'],
-				en: 'The operations platform of Prisvalis LTD. (算力有限公司), the one-person company I founded in September 2026. It covers quotes, orders, inventory, e-invoicing, and VAT filing, and is publicly available as a test site.',
-				zh: '算力有限公司（Prisvalis LTD.）自行開發的一人公司營運平台。我於 2026 年 9 月設立該公司，平台涵蓋報價、訂單、進銷存、電子發票與營業稅申報，目前以測試站公開試用。',
+				name: 'Company of One (CoO)',
+				repo: 'https://www.prisvalis.com/CoO',
+				tags: ['FastAPI', 'PostgreSQL', 'Redis', 'React 19', 'Cloudflare Workers', 'GitHub Actions'],
+				en: "A multi-tenant SaaS I designed and built for one-person companies, covering quotes, orders, inventory, and VAT filing exports. A repository layer and PostgreSQL Row Level Security keep each company's data separate. Audit logs form a SHA-256 hash chain anchored to a separate Cloudflare D1 database, so later tampering can be detected. Backed by 900+ pytest tests.",
+				zh: '獨立設計與開發的多租戶 SaaS，為一人公司整合報價、訂單、進銷存與 401 申報資料匯出。以 Repository 層搭配 PostgreSQL Row Level Security 雙層隔離各公司資料；稽核紀錄以 SHA-256 雜湊鏈串接，並定期將鏈頭錨定至獨立的 Cloudflare D1，使事後竄改可被偵測。後端撰寫 900 多項 pytest 測試。',
 			},
 		],
 	},
@@ -64,7 +64,7 @@ const projectGroups = [
 		items: [
 			{
 				name: 'IOT-Shadow-Display-UnixFinal',
-				repo: 'https://github.com/JW-Albert/IOT-Shadow-Display-UnixFinal',
+				repo: 'https://github.com/JW-Albert/113-2_FCU_IOT-Shadow-Display-UnixFinal',
 				tags: ['Python', 'Flask', 'ESP32', 'Linux'],
 				en: 'Unix course final project. Simulates the desired/reported/delta state-sync of AWS IoT Shadow with an ESP32, forming a complete end-to-end IoT control architecture. Flask + JSON manage device state with no cloud or database, supporting offline/embedded deployment.',
 				zh: 'Unix 課程期末專案。模擬 AWS IoT Shadow 的 desired / reported / delta 狀態同步機制，搭配 ESP32 實現完整端到端的 IoT 控制架構。後端使用 Flask + JSON 管理裝置狀態，無需雲端或資料庫，支援離線與嵌入式環境。',
@@ -76,13 +76,6 @@ const projectGroups = [
 		zh: 'Side Project',
 		items: [
 			{
-				name: 'Jiu-Pluck',
-				repo: 'https://github.com/JW-Albert/Jiu-Pluck',
-				tags: ['FastAPI', 'React 18', 'TypeScript', 'JWT'],
-				en: 'A campus meetup platform supporting private rooms and public events, with timetable management, automatic free-slot calculation, Google Calendar sync, and Discord webhook notifications. Decoupled front/back end with JWT auth, email-OTP login, and systemd deployment.',
-				zh: '自主開發的大學生揪出門社交平台，支援私人揪團與公開活動。整合課表管理、自動計算空堂、Google Calendar 同步與 Discord Webhook 通知。前後端分離，具備 JWT 認證、Email OTP 登入與 systemd 服務部署。',
-			},
-			{
 				name: 'Python (self-study log)',
 				repo: 'https://github.com/JW-Albert/Python',
 				tags: ['Python', 'NumPy', 'FastAPI'],
@@ -90,11 +83,11 @@ const projectGroups = [
 				zh: '系統性記錄 Python 語言特性與套件的自主學習歷程，涵蓋進階語法（Context Manager、enum、__init__）、日誌（Loguru）、數值運算（NumPy）與 Web 框架（Flask、FastAPI）。',
 			},
 			{
-				name: 'Prisvalis — Personal Blog',
+				name: 'JW-Albert Tech Blog',
 				repo: 'https://www.jw-albert.tw',
-				tags: ['WordPress', 'Cloudflare Tunnel', 'VPS', 'Linux'],
-				en: 'A personal tech site self-hosted and maintained since high school, migrated from Hugo to WordPress and served from a self-hosted VPS via Cloudflare Tunnel without exposing ports 80/443. A platform for server-administration notes and technical write-ups.',
-				zh: '高中起自行架設並持續維護的個人技術網站，歷經 Hugo 到 WordPress 的遷移。透過 Cloudflare Tunnel 將自架 VPS 對外服務，無需暴露 80/443 埠，作為發布伺服器筆記與技術心得的學習輸出平台。',
+				tags: ['Astro', 'Cloudflare Workers', 'Static Site', 'Git'],
+				en: "A tech blog I've run since high school. It moved from Hugo to WordPress and is now rebuilt in Astro on Cloudflare Workers, with posts versioned in Git, so there is no server to look after. I post server admin notes, command cheat sheets, and write-ups of things I learn.",
+				zh: '高中起自行架設並持續維護的個人技術網站，歷經 Hugo、WordPress，目前以 Astro 重構並部署於 Cloudflare Workers，以 Git 管理內容與版本，免除自架伺服器的維運負擔。網站作為學習輸出平台，發布伺服器管理筆記、指令整理與技術心得文章。',
 			},
 		],
 	},
@@ -425,8 +418,8 @@ const skillGroups = [
 							<span data-zh>設立一人公司，承接客製系統與後端開發並負責部署上線；洽談需求與撰寫程式為同一人。</span>
 						</li>
 						<li>
-							<span data-en>Built <strong>Company of One</strong>, an operations platform covering quotes, orders, inventory, e-invoicing, and VAT filing.</span>
-							<span data-zh>開發 <strong>Company of One</strong> 營運平台，涵蓋報價、訂單、進銷存、電子發票與營業稅申報。</span>
+							<span data-en>Built <strong>Company of One</strong>, an operations platform covering quotes, orders, inventory, and VAT filing exports.</span>
+							<span data-zh>開發 <strong>Company of One</strong> 營運平台，涵蓋報價、訂單、進銷存與 401 申報資料匯出。</span>
 						</li>
 					</ul>
 				</article>
@@ -487,6 +480,25 @@ const skillGroups = [
 							</li>
 						</ul>
 					</div>
+				</article>
+				<article class="job card">
+					<div class="job-head">
+						<h3 class="job-role">
+							<span data-en>Undergraduate Researcher · Intelligent Machines and Systems Lab, Feng Chia University</span>
+							<span data-zh>專題研究生 · 逢甲大學智慧系統實驗室</span>
+						</h3>
+						<span class="job-date">2024/10 –</span>
+					</div>
+					<ul>
+						<li>
+							<span data-en>Detect unknown drone-motor faults with <strong>Open-Set Recognition</strong>.</span>
+							<span data-zh>以 <strong>Open-Set Recognition</strong> 偵測無人機馬達未知故障。</span>
+						</li>
+						<li>
+							<span data-en>Fixed a feature-extraction bug and moved the workload to an <strong>L40S GPU (CUDA)</strong>.</span>
+							<span data-zh>修正特徵擷取程式錯誤，並將運算遷移至 <strong>L40S GPU（CUDA）</strong>。</span>
+						</li>
+					</ul>
 				</article>
 			</section>
 

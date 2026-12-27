@@ -7,7 +7,7 @@ import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://blog.jw-albert.dev",
+	site: "https://www.jw-albert.tw",
 	i18n: {
 		locales: ["en", "zh"],
 		defaultLocale: "en",
