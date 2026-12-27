@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
 import cloudflare from "@astrojs/cloudflare";
 
@@ -24,7 +26,9 @@ export default defineConfig({
 			themes: { light: "github-light", dark: "github-dark" },
 		},
 	},
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), react()],
+	// Tailwind only styles the map components; see src/components/travel-map.css.
+	vite: { plugins: [tailwindcss()] },
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,

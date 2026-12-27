@@ -1,0 +1,130 @@
+/*
+  Styles for the About page map, loaded together with it.
+  flightcn's components are written with Tailwind classes. Only Tailwind's theme and
+  utilities are used, never its reset, so the rest of the site is not affected.
+*/
+@layer theme, utilities;
+@import "maplibre-gl/dist/maplibre-gl.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./ui/map.tsx";
+
+@theme inline {
+	--color-background: var(--bg);
+	--color-foreground: var(--ink);
+	--color-popover: var(--bg);
+	--color-popover-foreground: var(--ink);
+	--color-muted-foreground: var(--muted);
+	--color-accent: var(--tint);
+	--color-border: var(--line);
+	--color-ring: var(--accent);
+}
+
+.travel-map button {
+	font: inherit;
+	color: var(--ink);
+	cursor: pointer;
+}
+/* Without Tailwind's reset, the map's own controls need these. */
+.travel-map button[aria-label] {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0 solid var(--line);
+	background: var(--bg);
+}
+.travel-map button[aria-label]:not(:last-child) {
+	border-bottom-width: 1px;
+}
+.travel-map div:has(> button[aria-label]) {
+	border: 1px solid var(--line);
+}
+
+.travel-map .place {
+	position: relative;
+	display: block;
+	width: 12px;
+	height: 12px;
+	padding: 0;
+	border: 2px solid var(--bg);
+	border-radius: 50%;
+	background: var(--accent);
+	cursor: default;
+}
+.travel-map .region {
+	width: 18px;
+	height: 18px;
+	cursor: pointer;
+}
+/* Larger touch target than the dot itself. */
+.travel-map .region::before {
+	content: "";
+	position: absolute;
+	inset: -14px;
+}
+.travel-map .place span {
+	position: absolute;
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+	text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg);
+}
+.travel-map .region span {
+	font-size: 15px;
+	font-weight: 700;
+}
+.travel-map .transfer {
+	width: 10px;
+	height: 10px;
+	border-color: var(--accent);
+	background: var(--bg);
+}
+.travel-map .transfer span {
+	color: var(--muted);
+	font-size: 13px;
+}
+.travel-map .region:hover span {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 4px;
+}
+.travel-map .top span { bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 3px; }
+.travel-map .bottom span { top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; }
+.travel-map .left span { right: 100%; top: 50%; transform: translateY(-50%); margin-right: 5px; }
+.travel-map .right span { left: 100%; top: 50%; transform: translateY(-50%); margin-left: 5px; }
+
+.travel-map .show-all {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 10;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: var(--bg);
+	font-size: 15px;
+}
+.travel-map .maplibregl-ctrl-attrib.maplibregl-compact {
+	background-color: var(--bg);
+	color: var(--muted);
+	font-size: 12px;
+	line-height: 20px;
+}
+.travel-map .maplibregl-ctrl-attrib a {
+	color: var(--muted);
+}
+html[data-theme="dark"] .travel-map .maplibregl-ctrl-attrib-button {
+	filter: invert(1);
+}
+.travel-map .maplibregl-cooperative-gesture-screen {
+	font-size: 17px;
+}
+
+/* Hong Kong sits at the left edge of the map, so its label starts at the dot. */
+.travel-map .transfer.bottom span {
+	left: -6px;
+	transform: none;
+}

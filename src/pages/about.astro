@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import T from '../components/T.astro';
+import TravelMap from '../components/TravelMap';
 import { SITE_TITLE } from '../consts';
 
 const title = `About — ${SITE_TITLE}`;
@@ -160,6 +161,11 @@ const sections = [
 						</div>
 					))}
 				</dl>
+				{section.dated && (
+					<div class="map">
+						<TravelMap client:visible={{ rootMargin: '200px' }} lang={Astro.currentLocale === 'zh' ? 'zh' : 'en'} />
+					</div>
+				)}
 			</section>
 		))
 	}
@@ -223,6 +229,29 @@ const sections = [
 	}
 	.name {
 		font-weight: 500;
+	}
+	/* The map fills the row under the list of places. Its height is fixed so nothing shifts when it loads. */
+	.map {
+		flex: 1 0 100%;
+		min-width: 0;
+		margin-top: 14px;
+	}
+	.map :global(.travel-map) {
+		position: relative;
+		height: 460px;
+		overflow: hidden;
+		border-radius: 4px;
+		background: var(--tint);
+	}
+	@media (max-width: 600px) {
+		.map :global(.travel-map) {
+			height: 360px;
+		}
+	}
+	@media print {
+		.map {
+			display: none;
+		}
 	}
 	dd strong {
 		display: block;
