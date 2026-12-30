@@ -4,7 +4,7 @@ This file provides guidance for Claude Code when working in this repository.
 
 ## Project Overview
 
-An Astro blog deployed as a static site on **Cloudflare Workers** via `wrangler`. Supports bilingual content (English / Traditional Chinese) through a client-side language toggle.
+An Astro blog deployed as a static site on **Cloudflare Workers** via `wrangler`. Supports bilingual content (English / Traditional Chinese) at separate URLs: English at `/`, Chinese at `/zh/`.
 
 ## Key Commands
 
@@ -23,10 +23,10 @@ Always run `npm run build` before committing to confirm the build succeeds. The 
 ```
 src/
 ├── components/
-│   ├── BaseHead.astro      # <head> meta tags + lang init script
+│   ├── BaseHead.astro      # <head> meta tags, hreflang + language-redirect script
 │   ├── Header.astro        # Nav with LangToggle
 │   ├── T.astro             # Bilingual text: <T en="Hello" zh="你好" />
-│   ├── LangToggle.astro    # EN/ZH toggle button (localStorage)
+│   ├── LangToggle.astro    # Link to the same page in the other locale
 │   └── ...
 ├── content/
 │   └── blog/               # All blog posts (.mdx only)
@@ -43,7 +43,7 @@ src/
 
 ## Bilingual System
 
-Language state is stored in `localStorage` under the key `lang` (`"en"` or `"zh-TW"`). The `<html lang>` attribute is toggled by `LangToggle.astro`, and an inline script in `BaseHead.astro` applies the stored language before first paint to avoid flash.
+Astro i18n serves English at `/` and Chinese at `/zh/` from the same page files (`fallbackType: "rewrite"` in `astro.config.mjs`). `<html lang>` (`"en"` or `"zh-TW"`) is set at build time from the locale. `LangToggle.astro` links to the other URL; `localStorage` key `lang` only remembers the choice so that an inline script in `BaseHead.astro` can redirect to the matching URL. Use `localizedHref` from `src/utils/i18n.ts` for internal links.
 
 **CSS rules** in `global.css`:
 ```css
@@ -89,6 +89,7 @@ summaryZh: "一行摘要"         # optional
 pubDate: "Apr 10 2026"
 updatedDate: "Apr 11 2026"   # optional
 heroImage: "/blog-placeholder-1.jpg"  # optional, placed in public/
+tags: ["Debian", "Server"]    # optional, generates tag pages
 ---
 ```
 

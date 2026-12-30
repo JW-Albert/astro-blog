@@ -4,7 +4,7 @@ This file provides guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
-An Astro 5 blog deployed on **Cloudflare Workers** as a static site. Supports bilingual content (English / Traditional Chinese) through a client-side language toggle stored in `localStorage`.
+An Astro 5 blog deployed on **Cloudflare Workers** as a static site. Supports bilingual content (English / Traditional Chinese) at separate URLs: English at `/`, Chinese at `/zh/`.
 
 ## Environment Requirements
 
@@ -27,9 +27,9 @@ An Astro 5 blog deployed on **Cloudflare Workers** as a static site. Supports bi
 ```
 src/
 ├── components/
-│   ├── BaseHead.astro      # <head> + inline lang-init script
+│   ├── BaseHead.astro      # <head>, hreflang tags + inline language-redirect script
 │   ├── Header.astro        # Site nav + LangToggle
-│   ├── LangToggle.astro    # EN ↔ ZH button
+│   ├── LangToggle.astro    # Link to the same page in the other locale
 │   ├── HeaderLink.astro
 │   ├── Footer.astro
 │   └── FormattedDate.astro
@@ -42,19 +42,24 @@ src/
 ├── pages/
 │   ├── index.astro
 │   ├── about.astro
+│   ├── projects.astro
+│   ├── cv.astro
+│   ├── tags/
 │   ├── blog/index.astro
 │   ├── blog/[...slug].astro
 │   └── rss.xml.js
+├── data/                   # Projects, CV projects, travel places
+├── utils/                  # i18n, posts and tags helpers
 ├── styles/global.css
 └── consts.ts
 public/                     # Static assets (images, fonts)
 wrangler.json               # Cloudflare Workers config
-astro.config.mjs            # Astro config (mdx, sitemap, cloudflare adapter)
+astro.config.mjs            # Astro config (i18n, mdx, sitemap, react, tailwind, cloudflare adapter)
 ```
 
 ## Bilingual System
 
-Language is toggled via the `<html lang>` attribute (`"en"` or `"zh-TW"`), persisted in `localStorage` under the key `lang`. CSS hides elements based on this attribute:
+Astro i18n serves English at `/` and Chinese at `/zh/` from the same page files (`fallbackType: "rewrite"` in `astro.config.mjs`). `<html lang>` (`"en"` or `"zh-TW"`) is set at build time from the locale. `localStorage` key `lang` only remembers the visitor's choice so that `BaseHead.astro` can redirect to the matching URL. Use `localizedHref` from `src/utils/i18n.ts` for internal links. CSS hides the other language:
 
 ```css
 html[lang="zh-TW"] [data-en] { display: none; }
@@ -96,6 +101,7 @@ summaryZh?: string      # Chinese version of summary
 pubDate: date
 updatedDate?: date
 heroImage?: string      # Path relative to public/
+tags?: string[]         # Generates tag pages; defaults to []
 ```
 
 ## Rules and Constraints

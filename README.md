@@ -1,105 +1,83 @@
-# Astro 部落格 — 內容編輯指引
+# astro-blog
 
-部落格使用 [Astro](https://astro.build) 建置，部署於 [Cloudflare Workers](https://workers.cloudflare.com/) 靜態資產服務。
+個人網站與技術部落格 [www.jw-albert.tw](https://www.jw-albert.tw) 的原始碼：把 MDX 文章建置成英文與繁體中文兩套網址，部署到 Cloudflare Workers。
 
----
+## 為什麼做這個
 
-## 專案結構
+文章、專案與履歷放在同一個 git repo，內容和程式一起版本控管，更新後重新部署即可。
+每個頁面都提供中文與英文，並有各自的網址，方便分享，也讓搜尋引擎能分別收錄。
 
-```
-src/
-├── content/
-│   └── blog/        ← 文章放這裡（.md / .mdx）
-├── pages/
-│   ├── index.astro  ← 首頁
-│   ├── about.astro  ← 關於頁面
-│   └── blog/        ← 文章列表與文章路由
-├── components/      ← Header、Footer 等元件
-├── layouts/         ← 文章版型
-├── styles/
-│   └── global.css   ← 全域樣式
-└── consts.ts        ← 網站名稱、描述
-public/              ← 靜態圖片、favicon 等
-```
+## 內容
 
----
+- 首頁、關於（含旅行地圖）、專案、履歷
+- 文章列表、單篇文章、標籤頁
+- RSS 與 sitemap
+- 中英文切換、深色模式
 
-## 新增文章
+## 快速開始
 
-在 `src/content/blog/` 建立新的 `.md` 檔案：
+需要 Node.js 22 以上。
 
-```markdown
----
-title: "文章標題"
-description: "文章摘要"
-pubDate: "Apr 10 2026"
-heroImage: "/blog-placeholder-1.jpg"
----
-
-正文內容寫在這裡，支援標準 Markdown 語法。
+```bash
+git clone https://github.com/JW-Albert/astro-blog.git
+cd astro-blog
+npm ci
+npm run dev
 ```
 
-### Frontmatter 欄位說明
-
-| 欄位 | 必填 | 說明 |
-|------|------|------|
-| `title` | 是 | 文章標題 |
-| `description` | 是 | 文章摘要，用於 SEO 與文章列表 |
-| `pubDate` | 是 | 發布日期，格式：`MMM DD YYYY` |
-| `updatedDate` | 否 | 最後更新日期 |
-| `heroImage` | 否 | 封面圖片路徑（放在 `public/` 下） |
-
-### 使用 MDX
-
-若需要在文章中嵌入元件，將副檔名改為 `.mdx`，即可使用 Astro / React 元件。
-
----
-
-## 修改網站資訊
-
-編輯 `src/consts.ts`：
-
-```ts
-export const SITE_TITLE = "你的部落格名稱";
-export const SITE_DESCRIPTION = "網站描述";
-```
-
----
-
-## 修改外觀
-
-| 目標 | 檔案 |
-|------|------|
-| 全域樣式 | `src/styles/global.css` |
-| 導覽列 | `src/components/Header.astro` |
-| 頁尾 | `src/components/Footer.astro` |
-| 文章版型 | `src/layouts/BlogPost.astro` |
-| 首頁 | `src/pages/index.astro` |
-| 關於頁面 | `src/pages/about.astro` |
-
----
+開啟 <http://localhost:4321> 會看到英文首頁，中文版在 <http://localhost:4321/zh/>。
 
 ## 常用指令
 
-在專案根目錄執行：
-
 | 指令 | 說明 |
-|------|------|
-| `npm install` | 安裝依賴套件 |
-| `npm run dev` | 啟動本地開發伺服器（`localhost:4321`） |
-| `npm run build` | 建置正式版到 `./dist/` |
-| `npm run preview` | 本地預覽建置結果 |
-| `npm run deploy` | 部署到 Cloudflare Workers |
-| `npm wrangler tail` | 查看 Cloudflare Workers 即時 log |
+|---|---|
+| `npm run dev` | 啟動開發伺服器 |
+| `npm run build` | 建置到 `dist/` |
+| `npm run check` | 建置、TypeScript 檢查與部署試跑，不會真的部署 |
+| `npm run preview` | 建置後在本機以 Wrangler 執行 |
+| `npm run deploy` | 部署 `dist/` 到 Cloudflare Workers |
+| `npx wrangler tail` | 查看線上的即時日誌 |
 
----
+## 架構
 
-## 部署流程
+```mermaid
+flowchart LR
+    M[src/content/blog 的 MDX] --> A[Astro 建置]
+    D[src/data 的專案與地點資料] --> A
+    P[src/pages] --> A
+    A --> E[英文 /]
+    A --> Z[中文 /zh/]
+    E --> W[Cloudflare Workers]
+    Z --> W
+```
+
+| 路徑 | 內容 |
+|---|---|
+| `src/content/blog/` | 文章 |
+| `src/data/` | 專案、履歷專案與旅行地點 |
+| `src/pages/` | 各頁面 |
+| `src/components/`、`src/layouts/` | 共用元件與版型 |
+| `public/` | 圖片、履歷等靜態檔案 |
+
+## 關鍵設計決策
+
+- **中英文各有網址，但共用同一份頁面。** `/zh/` 由 Astro 的 i18n 回退機制產生，不需要維護兩套頁面檔案，也能正確標示語言版本。代價是每頁 HTML 都包含兩種語言，由 CSS 隱藏其中一種。
+- **文章用 MDX 存放在 git。** 內容可以審查和回溯，不需要後台或資料庫。代價是每次發文都要重新部署。
+- **旅行地圖接近畫面時才載入。** 地圖需要 React 與 MapLibre，延遲載入可避免影響其他內容。代價是捲動到地圖時需要等待下載。
+
+## 部署
 
 ```bash
-# 1. 本地預覽確認無誤
-npm run dev
-
-# 2. 建置並部署
-npm run build && npm run deploy
+npm run check
+npm run deploy
 ```
+
+`npm run deploy` 不會重新建置，會直接上傳現有的 `dist/`；`npm run check` 已包含建置。部署需要先用 `npx wrangler login` 登入 Cloudflare，設定在 `wrangler.json`。
+
+## 文件
+
+- [撰寫文章與修改網站](docs/development.md)
+
+## 授權
+
+本 repo 目前沒有整體授權條款。`src/components/ui/` 的地圖與航線元件來自第三方，授權見該目錄的 [`LICENSE-mapcn`](src/components/ui/LICENSE-mapcn) 與 [`LICENSE-flightcn`](src/components/ui/LICENSE-flightcn)。
