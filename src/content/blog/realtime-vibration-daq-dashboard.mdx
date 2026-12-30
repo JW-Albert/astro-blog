@@ -117,7 +117,7 @@ While the browser shows its thin slice, the **CSV Writer** is quietly persisting
 - **Downsample at the source.** The cheapest point to drop data is before it ever leaves the process.
 - **Trim, don't redraw.** A fixed-window, animation-free chart is the difference between "real-time" and "frozen tab".
 
-The same skeleton — fast producer, decoupling queues, a thin display path, durable storage — has carried over to the [PET-7H24M (TCP/IP) variant](https://github.com/JW-Albert/pet7h24m-monitor) and the [AWS Greengrass edge component](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python). Once you get the data plumbing right, everything downstream gets easier.
+The same skeleton — fast producer, decoupling queues, a thin display path, durable storage — has carried over to the [PET-7H24M (TCP/IP) variant](https://github.com/JW-Albert/pet7h24m-monitor) and an AWS Greengrass edge component. Once you get the data plumbing right, everything downstream gets easier.
 
 </div>
 
@@ -226,6 +226,6 @@ setInterval(tick, 100); // 對人眼來說 10 fps 已綽綽有餘
 - **在源頭就降頻。** 丟資料最便宜的時機，是在它離開行程之前。
 - **用滑動而非重繪。** 固定視窗、無動畫的圖表，是「即時」與「凍結分頁」之間的分水嶺。
 
-同一套骨架 ── 高速生產者、解耦佇列、輕薄的顯示路徑、可靠的儲存 ── 後來也延續到了 [PET-7H24M（TCP/IP）版本](https://github.com/JW-Albert/pet7h24m-monitor) 與 [AWS Greengrass 邊緣元件](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python)。一旦把資料的管路搭對了，後面的一切都會變得輕鬆。
+同一套骨架 ── 高速生產者、解耦佇列、輕薄的顯示路徑、可靠的儲存 ── 後來也延續到了 [PET-7H24M（TCP/IP）版本](https://github.com/JW-Albert/pet7h24m-monitor) 與 AWS Greengrass 邊緣元件。一旦把資料的管路搭對了，後面的一切都會變得輕鬆。
 
 </div>
