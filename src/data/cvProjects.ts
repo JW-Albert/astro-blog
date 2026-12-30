@@ -75,15 +75,6 @@ export const cvProjectGroups: ProjectGroup[] = [
 				href: "https://github.com/JW-Albert/daq-mq-bridge",
 			},
 			{
-				name: { en: "Python (self-study log)", zh: "Python (self-study log)" },
-				desc: {
-					en: "A systematic record of learning Python language features and libraries — advanced syntax (context managers, enum, __init__), logging (Loguru), numerical computing (NumPy), and web frameworks (Flask, FastAPI).",
-					zh: "系統性記錄 Python 語言特性與套件的自主學習歷程，涵蓋進階語法（Context Manager、enum、__init__）、日誌（Loguru）、數值運算（NumPy）與 Web 框架（Flask、FastAPI）。",
-				},
-				tech: ["Python", "NumPy", "FastAPI"],
-				href: "https://github.com/JW-Albert/Python",
-			},
-			{
 				name: { en: "JW-Albert Tech Blog", zh: "JW-Albert Tech Blog" },
 				desc: {
 					en: "A tech blog I've run since high school. It moved from Hugo to WordPress and is now rebuilt in Astro on Cloudflare Workers, with posts versioned in Git, so there is no server to look after. I post server admin notes, command cheat sheets, and write-ups of things I learn.",
