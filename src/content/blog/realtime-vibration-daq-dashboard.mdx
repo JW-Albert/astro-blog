@@ -16,7 +16,7 @@ import WaveFigure from '../../components/WaveFigure.astro';
 
 When you work on **Predictive Health Management (PHM)**, the very first problem you hit isn't the machine learning — it's getting clean, continuous data off the sensor in the first place. Vibration sensors sample fast, the hardware speaks an industrial protocol, and a human still needs to *see* what's happening in real time without the browser grinding to a halt.
 
-This post walks through the design of **[ProWaveDAQ-Python-Visualization-Unit](https://github.com/JW-Albert/ProWaveDAQ-Python-Visualization-Unit)** — a system that reads vibration data from a **PW-RVT** sensor over **Modbus RTU**, streams it live to a browser chart, and simultaneously archives it to CSV and (optionally) a SQL database. Everything is controlled from a web page, so an operator never has to touch a terminal.
+This post walks through the design of **[prowavedaq-monitor](https://github.com/JW-Albert/prowavedaq-monitor)** — a system that reads vibration data from a **PW-RVT** sensor over **Modbus RTU**, streams it live to a browser chart, and simultaneously archives it to CSV and (optionally) a SQL database. Everything is controlled from a web page, so an operator never has to touch a terminal.
 
 ## The core tension: sampling rate vs. rendering rate
 
@@ -117,7 +117,7 @@ While the browser shows its thin slice, the **CSV Writer** is quietly persisting
 - **Downsample at the source.** The cheapest point to drop data is before it ever leaves the process.
 - **Trim, don't redraw.** A fixed-window, animation-free chart is the difference between "real-time" and "frozen tab".
 
-The same skeleton — fast producer, decoupling queues, a thin display path, durable storage — has carried over to the [PET-7H24M (TCP/IP) variant](https://github.com/JW-Albert/ICP-DAS_PET-7H24M_Python-Visualization-Unit) and the [AWS Greengrass edge component](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python). Once you get the data plumbing right, everything downstream gets easier.
+The same skeleton — fast producer, decoupling queues, a thin display path, durable storage — has carried over to the [PET-7H24M (TCP/IP) variant](https://github.com/JW-Albert/pet7h24m-monitor) and the [AWS Greengrass edge component](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python). Once you get the data plumbing right, everything downstream gets easier.
 
 </div>
 
@@ -125,7 +125,7 @@ The same skeleton — fast producer, decoupling queues, a thin display path, dur
 
 當你投入 **預測性健康管理（PHM）** 時，第一個遇到的問題往往不是機器學習，而是「如何把乾淨、連續的資料從感測器穩定地讀出來」。振動感測器的取樣速率很高、硬體使用工業通訊協定，而人還是得在不讓瀏覽器卡死的前提下，**即時看到** 正在發生的事。
 
-這篇文章將拆解 **[ProWaveDAQ-Python-Visualization-Unit](https://github.com/JW-Albert/ProWaveDAQ-Python-Visualization-Unit)** 的設計 ── 一套透過 **Modbus RTU** 從 **PW-RVT** 感測器讀取振動資料、即時串流到瀏覽器繪圖，同時自動存成 CSV 並（選用）上傳 SQL 資料庫的系統。所有操作都在網頁上完成，操作者完全不需要碰終端機。
+這篇文章將拆解 **[prowavedaq-monitor](https://github.com/JW-Albert/prowavedaq-monitor)** 的設計 ── 一套透過 **Modbus RTU** 從 **PW-RVT** 感測器讀取振動資料、即時串流到瀏覽器繪圖，同時自動存成 CSV 並（選用）上傳 SQL 資料庫的系統。所有操作都在網頁上完成，操作者完全不需要碰終端機。
 
 ## 核心矛盾：取樣率 vs. 繪圖率
 
@@ -226,6 +226,6 @@ setInterval(tick, 100); // 對人眼來說 10 fps 已綽綽有餘
 - **在源頭就降頻。** 丟資料最便宜的時機，是在它離開行程之前。
 - **用滑動而非重繪。** 固定視窗、無動畫的圖表，是「即時」與「凍結分頁」之間的分水嶺。
 
-同一套骨架 ── 高速生產者、解耦佇列、輕薄的顯示路徑、可靠的儲存 ── 後來也延續到了 [PET-7H24M（TCP/IP）版本](https://github.com/JW-Albert/ICP-DAS_PET-7H24M_Python-Visualization-Unit) 與 [AWS Greengrass 邊緣元件](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python)。一旦把資料的管路搭對了，後面的一切都會變得輕鬆。
+同一套骨架 ── 高速生產者、解耦佇列、輕薄的顯示路徑、可靠的儲存 ── 後來也延續到了 [PET-7H24M（TCP/IP）版本](https://github.com/JW-Albert/pet7h24m-monitor) 與 [AWS Greengrass 邊緣元件](https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python)。一旦把資料的管路搭對了，後面的一切都會變得輕鬆。
 
 </div>
