@@ -20,15 +20,6 @@ export const cvProjectGroups: ProjectGroup[] = [
 		title: { en: "Work", zh: "工作經歷" },
 		projects: [
 			{
-				name: { en: "aws_ggc-daq-NIDAQ-python", zh: "aws_ggc-daq-NIDAQ-python" },
-				desc: {
-					en: "An NI-DAQ acquisition module built on AWS Greengrass Core, streaming real-time data from NI sensor hardware to the cloud as the data source for the PHM system.",
-					zh: "在 AWS Greengrass Core 邊緣運算環境上開發的 NI DAQ 資料擷取模組，從 NI 感測器硬體擷取即時資料並傳輸至雲端，為 PHM 故障預測系統提供資料來源。",
-				},
-				tech: ["AWS Greengrass Core", "NI-DAQ", "Python", "Edge"],
-				href: "https://github.com/JW-Albert/aws_ggc-daq-NIDAQ-python",
-			},
-			{
 				name: { en: "ProWaveDAQ-Python-Package-Unit", zh: "ProWaveDAQ-Python-Package-Unit" },
 				desc: {
 					en: "A self-built Python driver for ProWave DAQ devices, wrapping the hardware communication interface behind one API.",
@@ -74,6 +65,15 @@ export const cvProjectGroups: ProjectGroup[] = [
 	{
 		title: { en: "Side Project", zh: "Side Project" },
 		projects: [
+			{
+				name: { en: "daq-mq-bridge", zh: "daq-mq-bridge" },
+				desc: {
+					en: "Streams multi-channel NI-DAQ or simulated signals through RabbitMQ into Parquet. Publisher confirms, automatic reconnects, and sequence numbers mean a broker restart loses nothing while the buffer has room, and any dropped block shows up as a gap. Integration tests cover broker restarts and buffer overflow; the NI source has not yet been verified on real hardware.",
+					zh: "將 NI-DAQ 或模擬的多通道訊號經由 RabbitMQ 存成 Parquet。以 publisher confirms、自動重連與區塊序號確保 buffer 未滿時重啟 broker 不會遺失資料，被丟棄的區塊也會顯示為缺口。整合測試涵蓋 broker 重啟與 buffer 溢位；NI 來源尚未以實機驗證。",
+				},
+				tech: ["Python", "RabbitMQ", "Parquet", "Docker", "GitHub Actions"],
+				href: "https://github.com/JW-Albert/daq-mq-bridge",
+			},
 			{
 				name: { en: "Python (self-study log)", zh: "Python (self-study log)" },
 				desc: {

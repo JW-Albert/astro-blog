@@ -62,20 +62,20 @@ export const projectGroups: ProjectGroup[] = [
 				tech: ["C++", "NI-DAQ", "ALSA"],
 				href: `${GITHUB_URL}/DAQ-Utility`,
 			},
+			{
+				name: same("daq-mq-bridge"),
+				desc: {
+					en: "Streams NI-DAQ or simulated signals via RabbitMQ into Parquet.",
+					zh: "將 NI-DAQ 或模擬訊號經 RabbitMQ 存成 Parquet，並檢查缺漏。",
+				},
+				tech: ["Python", "RabbitMQ", "Parquet"],
+				href: `${GITHUB_URL}/daq-mq-bridge`,
+			},
 		],
 	},
 	{
 		title: { en: "Cloud, IoT and edge", zh: "雲端、物聯網與邊緣運算" },
 		projects: [
-			{
-				name: { en: "AWS Greengrass NI-DAQ component", zh: "AWS Greengrass NI-DAQ 元件" },
-				desc: {
-					en: "A Greengrass v2 edge component that streams NI data to the cloud.",
-					zh: "搭配 NI 硬體的 Greengrass v2 邊緣元件，資料即時串流上雲。",
-				},
-				tech: ["AWS Greengrass v2", "Python"],
-				href: `${GITHUB_URL}/aws_ggc-daq-NIDAQ-python`,
-			},
 			{
 				name: same("IoT Device Shadow"),
 				desc: {
