@@ -33,7 +33,7 @@ export const projectGroups: ProjectGroup[] = [
 					zh: "透過 Modbus RTU 讀取感測器，即時繪製多通道曲線並存成 CSV。",
 				},
 				tech: ["Python", "Flask", "Modbus RTU"],
-				href: `${GITHUB_URL}/ProWaveDAQ-Python-Visualization-Unit`,
+				href: `${GITHUB_URL}/prowavedaq-monitor`,
 			},
 			{
 				name: { en: "PET-7H24M acquisition and visualization", zh: "PET-7H24M 採集與視覺化" },
@@ -42,7 +42,7 @@ export const projectGroups: ProjectGroup[] = [
 					zh: "針對 ARM64 Linux 優化，透過 TCP/IP 讀取泓格 PET-7H24M。",
 				},
 				tech: ["Python", "Flask", "TCP/IP"],
-				href: `${GITHUB_URL}/ICP-DAS_PET-7H24M_Python-Visualization-Unit`,
+				href: `${GITHUB_URL}/pet7h24m-monitor`,
 			},
 			{
 				name: { en: "NI-DAQ C++ acquisition library", zh: "NI-DAQ C++ 採集函式庫" },
@@ -197,7 +197,7 @@ export const waveProject: Project = {
 		zh: "感測器每秒送出 7,812 筆資料，瀏覽器不需要全部畫出來。系統完整保存每一筆，只把五十分之一送到前端，傳輸量減少 98%。",
 	},
 	tech: ["Python", "Flask", "Modbus RTU", "MariaDB"],
-	href: `${GITHUB_URL}/ProWaveDAQ-Python-Visualization-Unit`,
+	href: `${GITHUB_URL}/prowavedaq-monitor`,
 };
 
 export const selectedProjects: Project[] = [
